@@ -1,4 +1,4 @@
-原文链接：<https://www.anquanke.com/post/id/86483>
+原文地址：<https://www.anquanke.com/post/id/86483>
 
 ## 0x00 前言
 
@@ -8,7 +8,7 @@
 
 backdoor是vmware实现的一套Guest和Host通信的机制，我们不需要去深入研究这种机制如何实现的，只需要大概了解一下这个机制的实现。 先看通信的代码，这部分代码在open-vm-tools的github上也有，[链接在此](https://github.com/vmware/open-vm-tools/blob/master/open-vm-tools/lib/backdoor/backdoorGcc64.c#L74-L104)。由于需要在VS中编译，所以需要先转换成为intel的asm格式。
 
-![](https://img-blog.csdnimg.cn/20190613154544302.png)
+![](https://img-blog.csdnimg.cn/2019061604124336.png)
 
 在正常操作系统中直接执行in指令会导致出错，因为这是特权指令。但是在Guest中这个错误会被vmware捕获，然后传给vmware-vmx.exe进程内部进行通信。 
 
